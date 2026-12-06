@@ -179,7 +179,7 @@ const ILU = {
 const GENERAL = [
   {id:"g1", t:"Comprar 12 bolsitas de papel kraft y pegatinas de números", q:"tú"},
   {id:"g2", t:"Arreglar el blanco de la ranura 1 (probar en la ranura 2)", q:"los dos"},
-  {id:"g6", t:"Comprar PLA mate: rosa, carne, verde y amarillo (marrón opcional)", q:"tú"},
+  {id:"g6", t:"Comprar Bambu PLA Matte: Rosa Sakura, Verde Manzana, Bronceado desierto y Amarillo Limón (Marrón Latte opcional)", q:"tú"},
   {id:"g3", t:"Comprar una bobina de PLA blanco", q:"tú"},
   {id:"g4", t:"Todo impreso antes del 20 de diciembre, siempre de día", q:"los dos"},
   {id:"g5", t:"Esconder las bolsitas donde Noe no las vea", q:"tú"}
@@ -316,9 +316,9 @@ function pinta(){
 function pintaListas(){
   const tc = document.getElementById("t-compra"); tc.replaceChildren();
   let total = 0;
-  const compras = [["Bolsitas kraft y pegatinas",5,"g1"],["Pegatinas para el pasaporte",2,"d1p3"],["Anillas de llavero",1,"d2p3"],["2 sobres Pokémon",10,"d3p0"],["Ingredientes del ramen",5,"d4p2"],["Suculenta",3,"d5p3"],["Figura sorpresa",11,"d6p0"],["Chuches japonesas",8,"d7p0"],["Peluche de Kirby",10,"d9p0"],["Póster en copistería y marco",12,"d12p3"],["Bobina blanca (para la impresora)",18,"g3"],["PLA mate rosa, carne, verde, amarillo","—","g6"]];
+  const compras = [["Bolsitas kraft y pegatinas",5,"g1"],["Pegatinas para el pasaporte",2,"d1p3"],["Anillas de llavero",1,"d2p3"],["2 sobres Pokémon",10,"d3p0"],["Ingredientes del ramen",5,"d4p2"],["Suculenta",3,"d5p3"],["Figura sorpresa",11,"d6p0"],["Chuches japonesas",8,"d7p0"],["Peluche de Kirby",10,"d9p0"],["Póster en copistería y marco",12,"d12p3"],["Bobina blanca (para la impresora)",18,"g3"],["Bambu PLA Matte: Rosa Sakura, Verde Manzana, Bronceado desierto, Amarillo Limón",68,"g6"]];
   compras.forEach(([t,p,id]) => { if (typeof p==="number") total+=p; tc.append(el("tr",{class:estado.hecho[id]?"ok":""}, el("td",{text:t}), el("td",{text:typeof p==="number"?"≈ "+p+" €":"según marca"}))); });
-  tc.append(el("tr",{class:"total"}, el("td",{text:"Total aproximado sin las bobinas de color"}), el("td",{text:"≈ "+total+" €"})));
+  tc.append(el("tr",{class:"total"}, el("td",{text:"Total aproximado"}), el("td",{text:"≈ "+total+" €"})));
   const ti = document.getElementById("t-imp"); ti.replaceChildren();
   [["Pasaporte de sellos","negro","d1p2"],["Llavero coordenadas","negro","d2p2"],["Maceta Kirby · 2 h · 51 g","rosa","d5p2"],["Link · 5 h 7 min · 45 g","5 colores","d8p5"],["Pikachu durmiente · 2 h 5 min · 41 g","amarillo","d10p1"],["Rupia (opcional) · 14 min · 5 g","a elegir","extra-rupia"]]
     .forEach(([t,c,id]) => ti.append(el("tr",{class:estado.hecho[id]?"ok":""}, el("td",{text:t}), el("td",{text:c}))));
