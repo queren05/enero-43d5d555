@@ -228,17 +228,17 @@ const DIAS = [
   pasos:[["Bajar el 3MF y pasárselo a Claude","tú"],["Elegir pendientes o anillo de plata 925 (10–20 €) y enseñárselo a Claude","tú"],["Imprimir la Poké Ball","los dos"],["Meter la joya dentro y en la bolsita 9","tú"]],
   enlaces:[["Ver modelo",MW(2987768)],["Pendientes aro plata 925",AMZ("pendientes aro plata 925 pequeños")],["Anillo plata 925",AMZ("anillo plata 925 ajustable mujer")]]},
  {n:10, tit:"Pikachu grande", tipo:["imp"], coste:3, img:"2214943",
-  desc:"Pikachu de 19 cm en piezas que se montan, una placa por color. Claude le diseña un corazón rojo para que lo sujete.",
+  desc:"Pikachu de 19 cm en piezas que se montan, una placa por color.",
   ficha:"<b>MakerWorld 2214943</b>, perfil «A1 MINI 19CM» · 6 h 13 min · 164 g: amarillo 146, marrón 9, negro 5, rojo 2, blanco 1, rosa 1 (lengua: se pinta o va en rojo)",
-  pasos:[["Bajar el 3MF y pasárselo a Claude","tú"],["Comprar PLA rojo","tú"],["Claude diseña el corazón","Claude"],["Imprimir la placa amarilla (4 h 44 min)","los dos"],["Imprimir marrón, negro, rojo y blanco","los dos"],["Montar las piezas","tú"],["Meter en la bolsita 10","tú"]],
+  pasos:[["Bajar el 3MF y pasárselo a Claude","tú"],["Comprar PLA rojo","tú"],["Imprimir la placa amarilla (4 h 44 min)","los dos"],["Imprimir marrón, negro, rojo y blanco","los dos"],["Montar las piezas","tú"],["Meter en la bolsita 10","tú"]],
   enlaces:[["Ver modelo",MW(2214943)]]},
  {n:11, tit:"Carta del llavero", tipo:["plan"], coste:0, ilu:"pista",
   desc:"Una carta que le explica el llavero del día 2: qué sitio es, qué día fue y qué pasó allí.",
   pasos:[["Escribir la carta","tú"],["Meter en la bolsita 11","tú"]]},
  {n:12, tit:"Su cumpleaños", tipo:["plan","com"], coste:15, ilu:"cumple",
-  desc:"El póster con el cielo de la noche en que se lo dijiste, enmarcado, y un plan de cumpleaños aquí: cena o merienda en su sitio favorito.",
+  desc:"El póster con el cielo de la noche en que se lo dijiste, enmarcado, y lo que hagáis ese día para celebrarlo.",
   ficha:"Póster A3: lo genera Claude y lo imprimes en una copistería",
-  pasos:[["Pasarle a Claude la hora aproximada de esa noche","tú"],["Claude hace el póster y te manda la prueba","Claude"],["Imprimir el póster en A3 en una copistería","tú"],["Comprar un marco A3","tú"],["Reservar o preparar el plan de cumpleaños","tú"],["Escribir la carta final","tú"]],
+  pasos:[["Claude hace el póster y te manda la prueba","Claude"],["Dar el visto bueno al póster","tú"],["Imprimir el póster en A3 en una copistería","tú"],["Comprar un marco A3","tú"],["Decidir qué hacéis ese día","tú"],["Escribir la carta final","tú"]],
   enlaces:[["Marcos A3",AMZ("marco a3")]]}
 ];
 
@@ -318,7 +318,7 @@ function pinta(){
 function pintaListas(){
   const tc = document.getElementById("t-compra"); tc.replaceChildren();
   let total = 0;
-  const compras = [["Bolsitas kraft y pegatinas",5,"g1"],["Pegatinas para el pasaporte",2,"d1p3"],["Anillas de llavero",1,"d2p3"],["2 sobres Pokémon",10,"d3p0"],["Ingredientes del ramen",5,"d4p2"],["Suculenta",3,"d5p3"],["Figura sorpresa",11,"d6p0"],["Chuches japonesas en tienda",12,"d7p3"],["Joya de plata 925",15,"d9p1"],["Póster A3 en copistería y marco",12,"d12p3"],["Bobina blanca (para la impresora)",18,"g3"],["Bambu PLA Matte: 6 recargas (66,24 €) + rojo",66,"g6"]];
+  const compras = [["Bolsitas kraft y pegatinas",5,"g1"],["Pegatinas para el pasaporte",2,"d1p3"],["Anillas de llavero",1,"d2p3"],["2 sobres Pokémon",10,"d3p0"],["Ingredientes del ramen",5,"d4p2"],["Suculenta",3,"d5p3"],["Figura sorpresa",11,"d6p0"],["Chuches japonesas en tienda",12,"d7p3"],["Joya de plata 925 (enlaces en el día 9)",15,"d9p1"],["Póster A3 en copistería y marco",12,"d12p3"],["Bobina blanca (para la impresora)",18,"g3"],["Bambu PLA Matte: 6 recargas (66,24 €) + rojo",66,"g6"]];
   compras.forEach(([t,p,id]) => { if (typeof p==="number") total+=p; tc.append(el("tr",{class:estado.hecho[id]?"ok":""}, el("td",{text:t}), el("td",{text:typeof p==="number"?"≈ "+p+" €":"según marca"}))); });
   tc.append(el("tr",{class:"total"}, el("td",{text:"Total aproximado"}), el("td",{text:"≈ "+total+" €"})));
   const ti = document.getElementById("t-imp"); ti.replaceChildren();
@@ -327,7 +327,7 @@ function pintaListas(){
   const g = document.getElementById("general"); g.replaceChildren();
   GENERAL.forEach(x => g.append(pasoCheck(x.id, x.t, x.q)));
   const falta = document.getElementById("falta"); falta.replaceChildren();
-  [["La hora aproximada de esa noche (para el póster)","d12p0"],["Color del cofre bokoblin","d7p1"],["El 3MF del cofre","d7p0"],["El 3MF de la Poké Ball","d9p0"],["El 3MF de la maceta de Kirby","d5p0"],["El 3MF de Link","d8p0"],["El 3MF de Pikachu (perfil A1 MINI 19CM)","d10p0"]]
+  [["Color del cofre bokoblin","d7p1"],["El 3MF del cofre","d7p0"],["El 3MF de la Poké Ball","d9p0"],["El 3MF de la maceta de Kirby","d5p0"],["El 3MF de Link","d8p0"],["El 3MF de Pikachu (perfil A1 MINI 19CM)","d10p0"]]
     .forEach(([t,id]) => { if(!estado.hecho[id]) falta.append(el("li",{text:t})); });
   if (!falta.children.length) falta.append(el("li",{text:"Nada, ya está todo."}));
 }
